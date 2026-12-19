@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: feat_decision_snapshots
+    description: >
+      Point-in-time features for every (decision_month, account_id).
+      Contract: latest_snapshot_month = decision_month - 1 (strict snapshot_month < decision_month).
+    data_tests:
+      - unique_combo:
+          arguments:
+            columns: [decision_month, account_id]
+    columns:
+      - name: account_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id
+      - name: decision_month
+        data_tests:
+          - not_null
+      - name: latest_snapshot_month
+        data_tests:
+          - not_null
+      - name: bureau_score
+        data_tests:
+          - not_null
+      - name: region
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['north', 'south', 'east', 'west']
+      - name: device
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ios', 'android', 'web']
+
+  - name: model_panel
+    description: Features + logged action + observed 30/90-day outcomes + split assignment.
+    data_tests:
+      - unique_combo:
+          arguments:
+            columns: [decision_month, account_id]
+    columns:
+      - name: applied_action
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2]
+      - name: offer_action
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2]
+      - name: default_90d
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: split
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['train', 'embargo', 'test', 'unassigned']

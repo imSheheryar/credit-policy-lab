@@ -1,0 +1,490 @@
+{
+  "runtime_sec": 135.90937495231628,
+  "pd_metrics": {
+    "raw_train": {
+      "brier": 0.015002462259782799,
+      "ece": 0.0032789869520221,
+      "ks": 0.7054121511950011,
+      "gini": 0.8533552585825601,
+      "auc": 0.9266776292912801,
+      "mean_pd": 0.015482381040110245,
+      "observed_rate": 0.018703328472866602
+    },
+    "calibrated_train": {
+      "brier": 0.014879390357601191,
+      "ece": 2.3439443003255036e-07,
+      "ks": 0.7059760842454148,
+      "gini": 0.8552787726486062,
+      "auc": 0.9276393863243031,
+      "mean_pd": 0.018703184129629277,
+      "observed_rate": 0.018703328472866602
+    },
+    "raw_test": {
+      "brier": 0.014232618894676691,
+      "ece": 0.007433584376349205,
+      "ks": 0.5541069137208218,
+      "gini": 0.714104814140972,
+      "auc": 0.857052407070486,
+      "mean_pd": 0.016182706872080854,
+      "observed_rate": 0.014373339857402488
+    },
+    "calibrated_test": {
+      "brier": 0.014626693975200143,
+      "ece": 0.008052722159152748,
+      "ks": 0.5575792340128055,
+      "gini": 0.713661347955592,
+      "auc": 0.856830673977796,
+      "mean_pd": 0.019488296887751354,
+      "observed_rate": 0.014373339857402488
+    }
+  },
+  "propensity_metrics": {
+    "ece_by_action": {
+      "0": {
+        "ece": 0.0067743268707056055,
+        "mean_e": 0.711355443483508,
+        "observed_rate": 0.7097102025615291
+      },
+      "1": {
+        "ece": 0.006051971757528984,
+        "mean_e": 0.23993602547890933,
+        "observed_rate": 0.24027748846428187
+      },
+      "2": {
+        "ece": 0.005273061863272779,
+        "mean_e": 0.04870853103758267,
+        "observed_rate": 0.050012308974189026
+      }
+    }
+  },
+  "linear_dml_spend": {
+    "1": {
+      "ate": 95.90302284965333,
+      "ci": [
+        -346.9616613184114,
+        538.767707017718
+      ]
+    },
+    "2": {
+      "ate": -205.41806248087426,
+      "ci": [
+        -687.5211195159285,
+        276.68499455417987
+      ]
+    }
+  },
+  "truth_evaluation": {
+    "cell_truth_coverage": 0.9937700964630225,
+    "true_overlap_share": 0.7546833496435063,
+    "dr_profit_a1": {
+      "weighted_spearman": 0.249130162088813,
+      "weighted_pehe": 29.339834593134142,
+      "weighted_bias": 2.351046986295393,
+      "share_positive_true": 0.2557329227944161,
+      "share_positive_pred": 0.3341933615708567
+    },
+    "dr_profit_a2": {
+      "weighted_spearman": 0.11532575655773517,
+      "weighted_pehe": 29.13165988164808,
+      "weighted_bias": 0.6577271560162852,
+      "share_positive_true": 0.02372535121322844,
+      "share_positive_pred": 0.1316014163652193
+    },
+    "dr_spend_a1": {
+      "weighted_spearman": 0.37956000955944036,
+      "weighted_pehe": 226.92513977920825,
+      "weighted_bias": 9.749444337996378,
+      "share_positive_true": 1.0,
+      "share_positive_pred": 0.8442335667109738
+    },
+    "dr_spend_a2": {
+      "weighted_spearman": 0.13560707176669862,
+      "weighted_pehe": 419.33706252505124,
+      "weighted_bias": -44.446413754087956,
+      "share_positive_true": 1.0,
+      "share_positive_pred": 0.6199567200370046
+    },
+    "cf_cli_spend": {
+      "weighted_spearman": 0.6616754459760601,
+      "weighted_pehe": 118.80922012186315,
+      "weighted_bias": 11.010480501474749,
+      "share_positive_true": 1.0,
+      "share_positive_pred": 0.9999999661507167,
+      "ci95_coverage_vs_cell_truth": 0.44825251681540423,
+      "mean_ci_width": 159.34721284177644
+    },
+    "cf_cli_profit": {
+      "weighted_spearman": 0.47657292768795484,
+      "weighted_pehe": 5.796325296135398,
+      "weighted_bias": 4.10148360872736,
+      "share_positive_true": 0.2557329227944161,
+      "share_positive_pred": 0.8909023635119376,
+      "ci95_coverage_vs_cell_truth": 0.2508462654415967,
+      "mean_ci_width": 4.730486826150896
+    },
+    "cf_promo_profit": {
+      "weighted_spearman": 0.20623100610346695,
+      "weighted_pehe": 16.09976939939525,
+      "weighted_bias": 3.130585295092265,
+      "share_positive_true": 0.02372535121322844,
+      "share_positive_pred": 0.08103845621798116,
+      "ci95_coverage_vs_cell_truth": 0.21761111355343563,
+      "mean_ci_width": 11.34325036883443
+    },
+    "row_bias_profit_in_overlap": {
+      "cli": -2.881258053513676,
+      "promo": -4.168947161936703
+    },
+    "row_bias_profit_out_overlap": {
+      "cli": 14.77459222594391,
+      "promo": 8.460959564934292
+    },
+    "row_bias_spend_in_overlap": {
+      "cli": 16.437386792299083,
+      "promo": -119.23245569129772
+    },
+    "row_bias_spend_out_overlap": {
+      "cli": 7.788370985928025,
+      "promo": -45.279372662299494
+    },
+    "dr_profit_a1_ci95_coverage_vs_cell_truth": 0.2982810920121335,
+    "dr_profit_a2_ci95_coverage_vs_cell_truth": 0.26468545302677277,
+    "naive_contrast_profit": {
+      "1": 47.61577511706648,
+      "2": 12.498548532287742
+    },
+    "true_cell_ate_profit": {
+      "1": -1.283810123966736,
+      "2": -15.515943188977477
+    },
+    "aipw_ate_profit_a1": {
+      "ate": 7.767673207070553,
+      "se": 0.41489732075651187,
+      "ci": [
+        6.954474458387789,
+        8.580871955753317
+      ]
+    },
+    "aipw_ate_profit_a2": {
+      "ate": -12.345076649574327,
+      "se": 1.5529477572580068,
+      "ci": [
+        -15.388854253800021,
+        -9.301299045348633
+      ]
+    }
+  },
+  "refutation": {
+    "real_ate_profit_cli": 7.767673207070553,
+    "placebo_ate_mean": 0.03312502277630506,
+    "placebo_ate_p05": -1.0027311688904357,
+    "placebo_ate_p95": 0.5574202034832643,
+    "negative_control_ate": -2.6645719625242794,
+    "negative_control_ci": [
+      -12.785188170288656,
+      7.456044245240097
+    ],
+    "subset_ates": [
+      9.739722222088004,
+      9.85381675470977,
+      10.406213481185187,
+      9.482779942464953,
+      9.939672434026589,
+      9.71908241607672,
+      10.334554412060612,
+      9.631960619966502,
+      10.438366768950416,
+      10.197718151280489
+    ],
+    "subset_ate_mean": 9.974388720280924,
+    "e_value_profit": 1.4105859087263224,
+    "e_value_default": 1.8466279062789694,
+    "default_ate_cli": -0.003831830060957411,
+    "default_risk_ratio_cli_vs_hold": 0.7898030692728445
+  },
+  "cell_calibration_tables": {
+    "dr_profit_a1": [
+      {
+        "decile": 1,
+        "n": 22747,
+        "pred_cate": -17.17212991860837,
+        "true_cate": -2.794243266192
+      },
+      {
+        "decile": 2,
+        "n": 22747,
+        "pred_cate": -8.355644962495107,
+        "true_cate": -1.5705987149744112
+      },
+      {
+        "decile": 3,
+        "n": 22747,
+        "pred_cate": -4.101222655677314,
+        "true_cate": -0.8293141688557613
+      },
+      {
+        "decile": 4,
+        "n": 22747,
+        "pred_cate": 1.9408550654212664,
+        "true_cate": -0.16949007264615068
+      },
+      {
+        "decile": 5,
+        "n": 22747,
+        "pred_cate": 46.05447091185291,
+        "true_cate": -0.12581389999942943
+      }
+    ],
+    "dr_profit_a2": [
+      {
+        "decile": 1,
+        "n": 22747,
+        "pred_cate": -53.26952320192988,
+        "true_cate": -16.41636131302651
+      },
+      {
+        "decile": 2,
+        "n": 22747,
+        "pred_cate": -16.998375852532106,
+        "true_cate": -16.24114472665239
+      },
+      {
+        "decile": 3,
+        "n": 22747,
+        "pred_cate": -8.5603680925159,
+        "true_cate": -15.871013737709811
+      },
+      {
+        "decile": 4,
+        "n": 22747,
+        "pred_cate": -3.6765084853916203,
+        "true_cate": -14.739300245697306
+      },
+      {
+        "decile": 5,
+        "n": 22747,
+        "pred_cate": 23.86370587355573,
+        "true_cate": -13.204541722204768
+      }
+    ],
+    "dr_spend_a1": [
+      {
+        "decile": 1,
+        "n": 22747,
+        "pred_cate": -53.11567394469528,
+        "true_cate": 41.410108958592026
+      },
+      {
+        "decile": 2,
+        "n": 22747,
+        "pred_cate": 4.379463178005473,
+        "true_cate": 14.341580633643662
+      },
+      {
+        "decile": 3,
+        "n": 22747,
+        "pred_cate": 9.967824970973412,
+        "true_cate": 17.364180120261764
+      },
+      {
+        "decile": 4,
+        "n": 22747,
+        "pred_cate": 28.005434491486692,
+        "true_cate": 51.90890576414429
+      },
+      {
+        "decile": 5,
+        "n": 22747,
+        "pred_cate": 428.003818462111,
+        "true_cate": 115.95840723131144
+      }
+    ],
+    "dr_spend_a2": [
+      {
+        "decile": 1,
+        "n": 22747,
+        "pred_cate": -381.3943665400248,
+        "true_cate": 102.39601091005368
+      },
+      {
+        "decile": 2,
+        "n": 22747,
+        "pred_cate": -7.483319759326033,
+        "true_cate": 27.130316310376372
+      },
+      {
+        "decile": 3,
+        "n": 22747,
+        "pred_cate": 5.617790252538285,
+        "true_cate": 26.05885223362696
+      },
+      {
+        "decile": 4,
+        "n": 22747,
+        "pred_cate": 23.858786697067575,
+        "true_cate": 53.573249527600986
+      },
+      {
+        "decile": 5,
+        "n": 22747,
+        "pred_cate": 374.77576603369556,
+        "true_cate": 109.6312596903112
+      }
+    ],
+    "cf_cli_spend": [
+      {
+        "decile": 1,
+        "n": 22747,
+        "pred_cate": 12.180445134724236,
+        "true_cate": 9.096390881326753
+      },
+      {
+        "decile": 2,
+        "n": 22747,
+        "pred_cate": 13.656198168078898,
+        "true_cate": 16.437988510722796
+      },
+      {
+        "decile": 3,
+        "n": 22747,
+        "pred_cate": 19.69412447809222,
+        "true_cate": 37.24503619326364
+      },
+      {
+        "decile": 4,
+        "n": 22747,
+        "pred_cate": 42.478741189757436,
+        "true_cate": 62.469237146918175
+      },
+      {
+        "decile": 5,
+        "n": 22747,
+        "pred_cate": 281.4210277097937,
+        "true_cate": 124.83948452341464
+      }
+    ],
+    "cf_cli_profit": [
+      {
+        "decile": 1,
+        "n": 22747,
+        "pred_cate": -0.0635203606292857,
+        "true_cate": -3.2080493235880776
+      },
+      {
+        "decile": 2,
+        "n": 22747,
+        "pred_cate": 1.5342303814976372,
+        "true_cate": -1.7850491172964242
+      },
+      {
+        "decile": 3,
+        "n": 22747,
+        "pred_cate": 2.2176471968786053,
+        "true_cate": -1.396044775497664
+      },
+      {
+        "decile": 4,
+        "n": 22747,
+        "pred_cate": 4.436478935040725,
+        "true_cate": -0.09204897136547896
+      },
+      {
+        "decile": 5,
+        "n": 22747,
+        "pred_cate": 11.188157906882454,
+        "true_cate": 3.0657205228687823
+      }
+    ],
+    "cf_promo_profit": [
+      {
+        "decile": 1,
+        "n": 22747,
+        "pred_cate": -35.453684309298666,
+        "true_cate": -16.193915654908643
+      },
+      {
+        "decile": 2,
+        "n": 22747,
+        "pred_cate": -12.855044773414477,
+        "true_cate": -16.8488860263797
+      },
+      {
+        "decile": 3,
+        "n": 22747,
+        "pred_cate": -6.670484923218923,
+        "true_cate": -16.54410117450029
+      },
+      {
+        "decile": 4,
+        "n": 22747,
+        "pred_cate": -3.5015542893877503,
+        "true_cate": -13.592897990391355
+      },
+      {
+        "decile": 5,
+        "n": 22747,
+        "pred_cate": 7.306447520367778,
+        "true_cate": -10.258337193521934
+      }
+    ]
+  },
+  "features": [
+    "bureau_score",
+    "log_credit_limit",
+    "credit_limit",
+    "statement_balance",
+    "balance_to_limit",
+    "utilization",
+    "headroom",
+    "spend_30d",
+    "spend_to_limit",
+    "payment_30d",
+    "dpd_months",
+    "promo_active",
+    "promo_months_remaining",
+    "tenure_months",
+    "tenure_months_at_open",
+    "age",
+    "household_member",
+    "spend_3m_avg",
+    "spend_trend",
+    "util_3m_avg",
+    "pay_ratio_3m",
+    "max_dpd_6m",
+    "dpd_count_6m",
+    "promo_months_6m",
+    "score_change_3m",
+    "util_trend_6m",
+    "cli_count_12m",
+    "decision_month"
+  ],
+  "model_features": [
+    "bureau_score",
+    "log_credit_limit",
+    "credit_limit",
+    "statement_balance",
+    "balance_to_limit",
+    "utilization",
+    "headroom",
+    "spend_30d",
+    "spend_to_limit",
+    "payment_30d",
+    "dpd_months",
+    "promo_active",
+    "promo_months_remaining",
+    "tenure_months",
+    "tenure_months_at_open",
+    "age",
+    "household_member",
+    "spend_3m_avg",
+    "spend_trend",
+    "util_3m_avg",
+    "pay_ratio_3m",
+    "max_dpd_6m",
+    "dpd_count_6m",
+    "promo_months_6m",
+    "score_change_3m",
+    "util_trend_6m",
+    "cli_count_12m"
+  ]
+}

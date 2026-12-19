@@ -1,0 +1,8 @@
+{
+  "uci_default_rate": 0.2212,
+  "uci_full_pay_share": 0.12185555555555555,
+  "uci_util_median": 0.2501394871794872,
+  "sim_util_median": 0.2543585839797756,
+  "uci_limit_median_usd": 4666.666666666667,
+  "sim_limit_median_usd": 3050.0
+}

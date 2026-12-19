@@ -1,0 +1,71 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw simulator outputs (in production these are the core banking tables).
+    schema: raw
+    tables:
+      - name: accounts
+        data_tests:
+          - unique:
+              arguments:
+                column_name: account_id
+          - not_null:
+              arguments:
+                column_name: account_id
+      - name: snapshots
+        data_tests:
+          - not_null:
+              arguments:
+                column_name: account_id
+          - not_null:
+              arguments:
+                column_name: snapshot_month
+      - name: decisions
+        data_tests:
+          - unique_combo:
+              arguments:
+                columns: [decision_month, account_id]
+          - not_null_combo:
+              arguments:
+                columns: [decision_month, account_id]
+      - name: outcomes
+        data_tests:
+          - unique_combo:
+              arguments:
+                columns: [decision_month, account_id]
+
+  - name: gt
+    description: >
+      Ground truth known only to the simulator (latent segments, true propensities and
+      potential outcomes). Used exclusively for evaluation, never as model input.
+    schema: gt
+    tables:
+      - name: gt_accounts
+      - name: gt_potential_outcomes
+      - name: gt_logging_propensity
+
+models:
+  - name: stg_accounts
+    data_tests:
+      - unique:
+          arguments:
+            column_name: account_id
+  - name: stg_snapshots
+    data_tests:
+      - unique_combo:
+          arguments:
+            columns: [snapshot_month, account_id]
+  - name: stg_decisions
+    data_tests:
+      - unique_combo:
+          arguments:
+            columns: [decision_month, account_id]
+      - not_null:
+          arguments:
+            column_name: applied_action
+  - name: stg_outcomes
+    data_tests:
+      - unique_combo:
+          arguments:
+            columns: [decision_month, account_id]

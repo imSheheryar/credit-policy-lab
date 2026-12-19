@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph DATA["Data foundation"]
+        UCI["UCI Taiwan card data\n(30k accounts, calibrated)"] --> SIM["Structural simulator\n40k accounts x 12 months\nlatent segments, DGP, blackouts"]
+        SIM --> WH[("DuckDB warehouse")]
+        WH --> DBT["dbt: staging -> point-in-time features\n28 schema + leakage + parity tests"]
+    end
+    subgraph CAUSAL["Causal layer (train: cycles 2-5, 90-day embargo)"]
+        DBT --> PD["Calibrated PD90\n(LightGBM + isotonic)"]
+        DBT --> PROP["Cross-fitted propensity e(a|x)\n(ECE 0.005-0.007)"]
+        DBT --> MU["Outcome models mu(a,x)\nprofit / spend / default"]
+        PROP & MU --> DR["DR-Learner CATEs\n(winsorised pseudo-outcomes)\n+ CausalForestDML + LinearDML"]
+        DR --> REF["Refutations: placebo, negative control,\nsubset, E-value"]
+    end
+    subgraph POLICY["Policy layer (test: cycles 9-11)"]
+        DR --> TREE["Interpretable DR policy tree"]
+        DR --> LP["Constrained LP\ncapacity / promo budget / loss cap / margin floor\ndual-price decomposition"]
+        GR["Guardrails: overlap, CATE CI, PD ceiling,\nmonth-over-month PSI drift freeze"] --> LP
+        PROP & MU --> OPE["OPE: IPW / SNIS / DR vs hold\nclipping, N_eff, stratified bootstrap"]
+        LP & TREE --> LB["Leaderboard vs simulator truth\n+ forced full-portfolio sims (interference)"]
+        OPE --> LB
+    end
+    subgraph EXP["Experiment science"]
+        SRM["SRM guard suite\n(5 bug injections)"] --> CUPED["CUPED / ML-CUPED\nvariance reduction, MDE"]
+        CUPED --> SW["Switchback vs user-level A/B\ncarryover + spillover + capacity"]
+    end
+    subgraph SERVE["Serving"]
+        RT["Runtime FeatureBuilder\n(parity-tested vs dbt)"] --> AP["AllocationPolicy\ngreedy / tree / LP / LP+guard"]
+        LB --> APP["Streamlit decision dashboard"]
+    end
+    AP -.-> LB

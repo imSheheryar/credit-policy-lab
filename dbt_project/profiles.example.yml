@@ -1,0 +1,10 @@
+credit_policy_lab:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      schema: analytics
+      threads: 4
+      settings:
+        preserve_insertion_order: false

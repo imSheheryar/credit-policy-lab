@@ -1,0 +1,8 @@
+rule,action,n,share,dr_value_hold,dr_value_cli,dr_value_promo
+util_3m_avg <= 0.0175 AND bureau_score <= 522,cli_plus_15pct,2963,0.018703328472866602,0.0,6.933640407996877,-10.781487147118867
+util_3m_avg <= 0.0175 AND bureau_score > 522 AND log_credit_limit <= 8.05,cli_plus_15pct,4206,0.026549510481564943,0.0,0.439894687554656,-2.0036789877023
+util_3m_avg <= 0.0175 AND bureau_score > 522 AND log_credit_limit > 8.05,promo_apr_6m,10258,0.06475151652874303,0.0,2.2874425021937146,18.086549734970813
+util_3m_avg > 0.0175 AND promo_active <= 0 AND pay_ratio_3m <= 0.768,cli_plus_15pct,123475,0.779410557943707,0.0,9.219227393013654,-18.32911057161302
+util_3m_avg > 0.0175 AND promo_active <= 0 AND pay_ratio_3m > 0.768,promo_apr_6m,6499,0.041023601668970656,0.0,6.736562510070168,13.462629345874804
+util_3m_avg > 0.0175 AND promo_active > 0 AND log_credit_limit <= 7.93,cli_plus_15pct,4528,0.028582069296368535,0.0,0.03290643195986843,-3.696036707940373
+util_3m_avg > 0.0175 AND promo_active > 0 AND log_credit_limit > 7.93,promo_apr_6m,6492,0.04097941560777927,0.0,0.3742107110077452,14.102088582907799

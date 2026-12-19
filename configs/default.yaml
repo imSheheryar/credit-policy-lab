@@ -1,0 +1,85 @@
+# Credit Policy Lab - central configuration.
+# Every pipeline reads this file; no magic numbers in code.
+
+seed: 20261218
+
+paths:
+  uci_raw: data/external/default of credit card clients.xls
+  calibration: configs/calibration.json
+  warehouse: data/warehouse.duckdb
+  artifacts: artifacts
+  figures: reports/figures
+
+simulation:
+  n_accounts: 40000
+  n_snapshots: 12              # monthly statements 1..14
+  decision_months: [2, 11]     # monthly billing cycles where a decision is made
+  split_months:
+    train: [2, 5]
+    embargo: [6, 8]            # 90-day outcome-window embargo (train outcomes end month 8)
+    test: [9, 11]
+  drift_month: 10              # macro shock: bureau scores fall, utilization rises
+  underwriting_capacity_share: 0.30   # max share of active accounts approved per cycle
+  household_share: 0.08        # share of accounts living in shared-budget households
+  # unit economics (annualised rates)
+  apr: 0.2199
+  promo_apr: 0.0
+  funding_rate: 0.045
+  interchange_rate: 0.018
+  lgd: 0.85
+  promo_fee: 3.0
+  promo_terms_months: 6
+  cli_multiplier: 1.15         # +15% credit limit
+
+constraints:
+  max_portfolio_loss_rate: 0.022   # expected credit loss / exposure <= 2.2%
+  max_promo_share: 0.12            # <= 12% of active accounts per cycle
+  margin_floor: 0.0                # risk-adjusted profit must be > 0
+
+modeling:
+  n_folds: 5
+  lgb:
+    n_estimators: 400
+    learning_rate: 0.06
+    num_leaves: 48
+    min_child_samples: 60
+    subsample: 0.9
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+  causal_forest:
+    n_estimators: 400
+    min_samples_leaf: 80
+    max_depth: 8
+    subsample_fraction: 0.4
+  refutation:
+    n_placebo_treatments: 20
+    negative_control_action: 0
+    subset_share: 0.6
+    n_subsets: 10
+
+policy:
+  tree_depth: 3
+  n_bootstrap: 200
+  pessimistic_quantile: 0.10
+  frontier_loss_caps: [0.018, 0.020, 0.022, 0.024, 0.026]
+  frontier_promo_shares: [0.06, 0.08, 0.10, 0.12, 0.16]
+
+guardrails:
+  min_propensity: 0.02
+  max_pd_risk: 0.15
+  psi_threshold: 0.2
+  psi_warn_threshold: 0.1
+
+experiments:
+  srm_alpha: 0.001
+  srm_n_users: 100000
+  cuped_theta_ci: true
+  bootstrap_reps: 500
+  switchback:
+    n_reps: 200
+    cohort_size: 6000
+    n_periods: 8
+    carryover_decay: 0.5
+    spillover_share: 0.2
+    capacity_share: 0.35

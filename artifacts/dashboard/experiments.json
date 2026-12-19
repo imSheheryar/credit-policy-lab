@@ -1,0 +1,569 @@
+{
+  "runtime_sec": 13.131449699401855,
+  "cuped": {
+    "n": 100000,
+    "theta": 1.1674050295656428,
+    "theta_ci": [
+      1.1453982815193795,
+      1.1920732702146586
+    ],
+    "table": [
+      {
+        "estimator": "Raw difference-in-means",
+        "var": 7923492.464996428,
+        "var_reduction_pct": 0.0,
+        "mde_at_100k_per_arm": 35.267701777625994,
+        "mde_at_10k_per_arm": 111.5262654568673,
+        "n_per_arm_for_3pct_lift": 77057,
+        "empirical_mde_heldout": 69.81923560916294
+      },
+      {
+        "estimator": "CUPED (3-month spend)",
+        "var": 1441893.4504365246,
+        "var_reduction_pct": 81.80229921582725,
+        "mde_at_100k_per_arm": 15.044765390142791,
+        "mde_at_10k_per_arm": 47.57572549572296,
+        "n_per_arm_for_3pct_lift": 14023,
+        "empirical_mde_heldout": 29.364527874285123
+      },
+      {
+        "estimator": "ML-CUPED (10 pre-period features)",
+        "var": 1532263.530628813,
+        "var_reduction_pct": 80.66176578828231,
+        "mde_at_100k_per_arm": 15.509063268447049,
+        "mde_at_10k_per_arm": 49.043964303948094,
+        "n_per_arm_for_3pct_lift": 14902,
+        "empirical_mde_heldout": 29.168977734581496
+      }
+    ],
+    "tau_true": 66.96068837496362,
+    "est_raw": 65.42610279114365,
+    "est_cuped": 56.959920069956524,
+    "est_ml_cuped": 54.77370756832261,
+    "baseline_mean_spend": 1339.2137674992723
+  },
+  "srm": {
+    "clean": {
+      "n": 100000,
+      "n_treat": 50029,
+      "n_control": 49971,
+      "treat_share": 0.50029,
+      "chi2": 0.03364,
+      "p_overall": 0.8544746791158441,
+      "srm_overall": false,
+      "srm_any_dimension": false,
+      "metric_read_allowed": true,
+      "naive_lift_rel": 0.049806642083935926,
+      "description": "No bug (sanity check the guard does not fire)"
+    },
+    "sdk_drop": {
+      "n": 96938,
+      "n_treat": 46858,
+      "n_control": 50080,
+      "treat_share": 0.4833811302069364,
+      "chi2": 107.0919969465019,
+      "p_overall": 0.0,
+      "srm_overall": true,
+      "srm_any_dimension": true,
+      "metric_read_allowed": false,
+      "naive_lift_rel": 0.03547684985656336,
+      "description": "6% of treated users' events missing (SDK outage)"
+    },
+    "eligibility_filter": {
+      "n": 97275,
+      "n_treat": 47347,
+      "n_control": 49928,
+      "treat_share": 0.48673348753533796,
+      "chi2": 68.48173734258545,
+      "p_overall": 1.1102230246251565e-16,
+      "srm_overall": true,
+      "srm_any_dimension": true,
+      "metric_read_allowed": false,
+      "naive_lift_rel": 0.051893518133847925,
+      "description": "Post-randomisation filter applied to treated only"
+    },
+    "biased_hash": {
+      "n": 100000,
+      "n_treat": 48644,
+      "n_control": 51356,
+      "treat_share": 0.48644,
+      "chi2": 73.54944,
+      "p_overall": 0.0,
+      "srm_overall": true,
+      "srm_any_dimension": true,
+      "metric_read_allowed": false,
+      "naive_lift_rel": 0.04418798664416233,
+      "description": "Hash leaks device type: treated prob 0.44 on Android"
+    },
+    "delayed_logging": {
+      "n": 97519,
+      "n_treat": 47832,
+      "n_control": 49687,
+      "treat_share": 0.490489032906408,
+      "chi2": 35.28568791722639,
+      "p_overall": 2.847166724606609e-09,
+      "srm_overall": true,
+      "srm_any_dimension": true,
+      "metric_read_allowed": false,
+      "naive_lift_rel": 0.034472485851507126,
+      "description": "5% of treated users log after the analysis cut"
+    }
+  },
+  "srm_per_dimension": {
+    "clean": [
+      {
+        "dimension": "device",
+        "level": "android",
+        "n": 44760,
+        "treat_share": 0.5011840929401251,
+        "p_value": 0.6163523678461794,
+        "flagged": false
+      },
+      {
+        "dimension": "device",
+        "level": "ios",
+        "n": 40266,
+        "treat_share": 0.49808771668405105,
+        "p_value": 0.44281255478736536,
+        "flagged": false
+      },
+      {
+        "dimension": "device",
+        "level": "web",
+        "n": 14974,
+        "treat_share": 0.503539468411914,
+        "p_value": 0.38635996528182703,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "east",
+        "n": 24957,
+        "treat_share": 0.5063509235885724,
+        "p_value": 0.04479115623190899,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "north",
+        "n": 30006,
+        "treat_share": 0.4957008598280344,
+        "p_value": 0.13637818407854518,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "south",
+        "n": 24905,
+        "treat_share": 0.49921702469383655,
+        "p_value": 0.8048094380109689,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "west",
+        "n": 20132,
+        "treat_share": 0.5009437711106696,
+        "p_value": 0.7888392375286818,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "<3m",
+        "n": 5439,
+        "treat_share": 0.5028497885640743,
+        "p_value": 0.6742360716021503,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "3-12m",
+        "n": 38845,
+        "treat_share": 0.49597116746041964,
+        "p_value": 0.11226461385900366,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": ">12m",
+        "n": 55716,
+        "treat_share": 0.5030511881685692,
+        "p_value": 0.149748787430801,
+        "flagged": false
+      }
+    ],
+    "sdk_drop": [
+      {
+        "dimension": "device",
+        "level": "android",
+        "n": 43397,
+        "treat_share": 0.481761412079176,
+        "p_value": 2.986499936241671e-14,
+        "flagged": true
+      },
+      {
+        "dimension": "device",
+        "level": "ios",
+        "n": 39076,
+        "treat_share": 0.48579690858839186,
+        "p_value": 1.962953988243754e-08,
+        "flagged": true
+      },
+      {
+        "dimension": "device",
+        "level": "web",
+        "n": 14465,
+        "treat_share": 0.4817144832353958,
+        "p_value": 1.0904304854175706e-05,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "east",
+        "n": 24197,
+        "treat_share": 0.48026614869611933,
+        "p_value": 8.285823138720616e-10,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "north",
+        "n": 29045,
+        "treat_share": 0.4835944224479256,
+        "p_value": 2.2463459203869718e-08,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "south",
+        "n": 24164,
+        "treat_share": 0.4850190365833471,
+        "p_value": 3.200509377632166e-06,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "west",
+        "n": 19532,
+        "treat_share": 0.4848965799713291,
+        "p_value": 2.4255784099258548e-05,
+        "flagged": true
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "<3m",
+        "n": 5249,
+        "treat_share": 0.48066298342541436,
+        "p_value": 0.005079741665907966,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "3-12m",
+        "n": 37678,
+        "treat_share": 0.4851372153511333,
+        "p_value": 7.92822285600181e-09,
+        "flagged": true
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": ">12m",
+        "n": 54011,
+        "treat_share": 0.4824202477273148,
+        "p_value": 3.3306690738754696e-16,
+        "flagged": true
+      }
+    ],
+    "eligibility_filter": [
+      {
+        "dimension": "device",
+        "level": "android",
+        "n": 43557,
+        "treat_share": 0.48584613265376403,
+        "p_value": 3.464687425847046e-09,
+        "flagged": true
+      },
+      {
+        "dimension": "device",
+        "level": "ios",
+        "n": 39152,
+        "treat_share": 0.48636085002043317,
+        "p_value": 6.7568266870488e-08,
+        "flagged": true
+      },
+      {
+        "dimension": "device",
+        "level": "web",
+        "n": 14566,
+        "treat_share": 0.4903885761362076,
+        "p_value": 0.020340908072921438,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "east",
+        "n": 24296,
+        "treat_share": 0.48324827132038195,
+        "p_value": 1.7676949171097078e-07,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "north",
+        "n": 29191,
+        "treat_share": 0.48614298927751703,
+        "p_value": 2.1900739102242994e-06,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "south",
+        "n": 24174,
+        "treat_share": 0.49350541904525524,
+        "p_value": 0.043429709742553446,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "west",
+        "n": 19614,
+        "treat_share": 0.48358315488936476,
+        "p_value": 4.258337577334181e-06,
+        "flagged": true
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "<3m",
+        "n": 2714,
+        "treat_share": 0.0,
+        "p_value": 0.0,
+        "flagged": true
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "3-12m",
+        "n": 38845,
+        "treat_share": 0.5018663920710517,
+        "p_value": 0.46191361623767446,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": ">12m",
+        "n": 55716,
+        "treat_share": 0.4998923110058152,
+        "p_value": 0.9594543469338962,
+        "flagged": false
+      }
+    ],
+    "biased_hash": [
+      {
+        "dimension": "device",
+        "level": "android",
+        "n": 44760,
+        "treat_share": 0.43780160857908845,
+        "p_value": 0.0,
+        "flagged": true
+      },
+      {
+        "dimension": "device",
+        "level": "ios",
+        "n": 40266,
+        "treat_share": 0.5263249391546218,
+        "p_value": 0.0,
+        "flagged": true
+      },
+      {
+        "dimension": "device",
+        "level": "web",
+        "n": 14974,
+        "treat_share": 0.524575931614799,
+        "p_value": 1.8029827630883233e-09,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "east",
+        "n": 24957,
+        "treat_share": 0.4860760508073887,
+        "p_value": 1.0857508520367709e-05,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "north",
+        "n": 30006,
+        "treat_share": 0.4868359661401053,
+        "p_value": 5.100497035837037e-06,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "south",
+        "n": 24905,
+        "treat_share": 0.4814294318409958,
+        "p_value": 4.590890778644052e-09,
+        "flagged": true
+      },
+      {
+        "dimension": "region",
+        "level": "west",
+        "n": 20132,
+        "treat_share": 0.4924995032783628,
+        "p_value": 0.03329977932066208,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "<3m",
+        "n": 5439,
+        "treat_share": 0.4815223386651958,
+        "p_value": 0.0064215965807475905,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "3-12m",
+        "n": 38845,
+        "treat_share": 0.4845411249839104,
+        "p_value": 1.1038477909508515e-09,
+        "flagged": true
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": ">12m",
+        "n": 55716,
+        "treat_share": 0.48824395146815996,
+        "p_value": 2.859130188159753e-08,
+        "flagged": true
+      }
+    ],
+    "delayed_logging": [
+      {
+        "dimension": "device",
+        "level": "android",
+        "n": 43628,
+        "treat_share": 0.49273402402127076,
+        "p_value": 0.002402687835937889,
+        "flagged": false
+      },
+      {
+        "dimension": "device",
+        "level": "ios",
+        "n": 39280,
+        "treat_share": 0.490122199592668,
+        "p_value": 9.025497007320027e-05,
+        "flagged": true
+      },
+      {
+        "dimension": "device",
+        "level": "web",
+        "n": 14611,
+        "treat_share": 0.4847717473136678,
+        "p_value": 0.0002319025267309982,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "east",
+        "n": 24363,
+        "treat_share": 0.49103148216557896,
+        "p_value": 0.00511454648283205,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "north",
+        "n": 29268,
+        "treat_share": 0.491389913899139,
+        "p_value": 0.003219034291027323,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "south",
+        "n": 24274,
+        "treat_share": 0.4894125401664332,
+        "p_value": 0.0009700331739191936,
+        "flagged": false
+      },
+      {
+        "dimension": "region",
+        "level": "west",
+        "n": 19614,
+        "treat_share": 0.4898032017946365,
+        "p_value": 0.004288489691586905,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "<3m",
+        "n": 5291,
+        "treat_share": 0.4885654885654886,
+        "p_value": 0.09621722929717924,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": "3-12m",
+        "n": 37875,
+        "treat_share": 0.4911155115511551,
+        "p_value": 0.0005439801993162297,
+        "flagged": false
+      },
+      {
+        "dimension": "tenure_bucket",
+        "level": ">12m",
+        "n": 54353,
+        "treat_share": 0.4902397291777823,
+        "p_value": 5.340008972232191e-06,
+        "flagged": true
+      }
+    ]
+  },
+  "switchback": {
+    "truth": 0.016277863263442355,
+    "summary": [
+      {
+        "design": "cluster_ab",
+        "estimate_mean": 0.03249556713712149,
+        "bias_mean": 0.016217703873679136,
+        "bias_sd": 0.002753489932986942,
+        "rmse": 0.016448638764692727,
+        "coverage": 0.0,
+        "periods_used": 8.0,
+        "bias_pct_of_truth": 99.63042207205213
+      },
+      {
+        "design": "switchback",
+        "estimate_mean": 0.007460768255164994,
+        "bias_mean": -0.008817095008277362,
+        "bias_sd": 0.01956755412140351,
+        "rmse": 0.021417653765237094,
+        "coverage": 0.86,
+        "periods_used": 4.0,
+        "bias_pct_of_truth": -54.16616951242759
+      },
+      {
+        "design": "switchback_burnin",
+        "estimate_mean": 0.010824725895965635,
+        "bias_mean": -0.0054531373674767195,
+        "bias_sd": 0.030977125615942746,
+        "rmse": 0.031377079325796677,
+        "coverage": 0.7,
+        "periods_used": 2.0,
+        "bias_pct_of_truth": -33.50032666586928
+      },
+      {
+        "design": "user_ab",
+        "estimate_mean": 0.02369220038958508,
+        "bias_mean": 0.007414337126142721,
+        "bias_sd": 0.0027404426626033845,
+        "rmse": 0.007902206709342647,
+        "coverage": 0.225,
+        "periods_used": 8.0,
+        "bias_pct_of_truth": 45.548589554712706
+      }
+    ]
+  }
+}
