@@ -9,6 +9,8 @@
 
 ![Interference and portfolio path effects](reports/figures/13_interference.png)
 
+[80-second demo video](linkedin/credit_policy_lab_demo.mp4) - narrated walkthrough of the results and the Streamlit decision cockpit.
+
 Every bank that manages credit cards faces the same question every cycle: *who should get a credit-limit increase, who should get a promotional APR, and who should be left alone?* The honest answer requires more than a response model. The treatments interact with each other, the data is logged by a policy that is not random, decisions change future customer state, and underwriting and loss budgets are shared across the whole portfolio.
 
 This repository builds that full loop end to end: a **point-in-time feature warehouse** (dbt + DuckDB), a **UCI-calibrated simulator with ground truth** (so every method is scored against the real answer), **double-robust causal effect estimation**, an **interpretable policy tree**, a **constrained optimisation layer with risk, budget, capacity and drift guardrails**, **off-policy evaluation**, and an **experimentation science lab** (SRM guards, CUPED / ML-CUPED, switchback vs user-level A/B). It ships with a Streamlit decision cockpit, CI, and tests that check for leakage and training-serving skew.
